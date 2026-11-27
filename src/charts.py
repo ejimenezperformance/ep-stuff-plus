@@ -69,3 +69,37 @@ for s in ("top", "right"):
 ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
 fig.tight_layout(); fig.savefig(FIG / f"small_samples{suf}.png", dpi=200); plt.close(fig)
 print("ok", LANG)
+
+# 3. Benchmark vs FanGraphs (only if the comparison was run)
+B = OUT / "fangraphs_benchmark.json"
+if B.exists():
+    bj = json.loads(B.read_text(encoding="utf-8"))
+    lab = {"en": {"EP Stuff+": "EP Stuff+", "EP Stuff+ (with SSW)": "EP Stuff+ (with SSW)",
+                  "FanGraphs Stuff+": "FanGraphs Stuff+", "FanGraphs Pitching+": "FanGraphs Pitching+",
+                  "Run value 2025": "Run value 2025", "K-BB% 2025": "K-BB% 2025",
+                  "t": f"EP Stuff+ vs FanGraphs: same {bj['pitchers_matched']} pitchers, 2025 predicting 2026",
+                  "rv": "2026 run value per 100 pitches", "kbb": "2026 K-BB%", "x": "Correlation (95% CI)"},
+           "es": {"EP Stuff+": "EP Stuff+", "EP Stuff+ (with SSW)": "EP Stuff+ (con SSW)",
+                  "FanGraphs Stuff+": "Stuff+ de FanGraphs", "FanGraphs Pitching+": "Pitching+ de FanGraphs",
+                  "Run value 2025": "Valor de carreras 2025", "K-BB% 2025": "K-BB% 2025",
+                  "t": f"EP Stuff+ vs. FanGraphs: los mismos {bj['pitchers_matched']} pitchers, 2025 para predecir 2026",
+                  "rv": "Valor de carreras por 100 pitcheos 2026", "kbb": "K-BB% 2026", "x": "Correlación (IC 95%)"}}[LANG]
+    order = ["Run value 2025", "K-BB% 2025", "EP Stuff+", "EP Stuff+ (with SSW)", "FanGraphs Stuff+", "FanGraphs Pitching+"]
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.2), sharey=True)
+    for ax, tgt, tl in zip(axes, ["Run value per 100 pitches, 2026", "K-BB%, 2026"], [lab["rv"], lab["kbb"]]):
+        rr = {r["predictor"]: r for r in bj["year_to_year"] if r["target"] == tgt}
+        for i, p in enumerate(order):
+            r = rr[p]
+            c = BLUE if p.startswith("FanGraphs") else (GOLD if p.startswith("EP") else NAVY)
+            ax.plot(r["ci"], [i, i], color="#C9CFD8", lw=8, solid_capstyle="round")
+            ax.scatter(r["r"], i, s=130, color=c, zorder=3, edgecolor="white", lw=1.5)
+            ax.text(r["ci"][1] + 0.01, i, f"{r['r']:.2f}", va="center", fontsize=11)
+        ax.set_title(tl, fontsize=12.5, loc="left")
+        ax.set_xlim(0, 0.72); ax.set_xlabel(lab["x"], fontsize=11)
+        for s in ("top", "right", "left"):
+            ax.spines[s].set_visible(False)
+        ax.tick_params(axis="y", length=0); ax.grid(axis="x", color=GRID, lw=0.8); ax.set_axisbelow(True)
+    axes[0].set_yticks(range(len(order)), [lab[p] for p in order])
+    fig.suptitle(lab["t"], x=0.01, ha="left", fontweight="bold", fontsize=13)
+    fig.tight_layout(); fig.savefig(FIG / f"fangraphs_benchmark{suf}.png", dpi=200); plt.close(fig)
+    print("benchmark chart", LANG)

@@ -40,6 +40,24 @@
 
 Run value per 100 is from the pitcher's side (positive = runs saved). Full list: `results/top_pitches_2026.csv`.
 
+## Benchmark: EP Stuff+ vs FanGraphs Stuff+
+
+Same 324 pitchers, same test (2025 predictor, 2026 outcome). The two models agree closely on who has good stuff (correlation 0.77 between EP Stuff+ and FanGraphs Stuff+ in 2025).
+
+| 2025 predictor | 2026 run value / 100 | 2026 K-BB% |
+|---|---|---|
+| FanGraphs Pitching+ | 0.36 [0.25, 0.47] | 0.50 [0.40, 0.59] |
+| FanGraphs Stuff+ | 0.35 [0.24, 0.47] | 0.52 [0.41, 0.61] |
+| EP Stuff+ with SSW | 0.34 [0.23, 0.43] | 0.42 [0.31, 0.53] |
+| EP Stuff+ | 0.31 [0.19, 0.41] | 0.43 [0.31, 0.54] |
+
+- **Run value:** EP Stuff+ trails FanGraphs by 0.04 (CI −0.12 to +0.03); with SSW, by 0.02 (CI −0.09 to +0.06). Not distinguishable on this sample.
+- **K-BB%:** FanGraphs is clearly better, by 0.09 (CI −0.15 to −0.02). A model trained on one season captures less of the strikeout and walk skill than FanGraphs' production model.
+
+![EP Stuff+ vs FanGraphs](figures/fangraphs_benchmark.png)
+
+FanGraphs values come from its public 2025 pitching leaderboard (Pitch Modeling > Stuff+, min IP 0). They are not redistributed here; `src/compare_fangraphs.py` reads a text copy of that page and saves only the comparison (`results/fangraphs_benchmark.json`).
+
 ## How the model works
 
 | Step | Choice |
@@ -78,6 +96,7 @@ python src/features.py data results
 python tests/test_known_answer.py
 python src/model.py data results
 python src/evaluate.py data results
+python src/compare_fangraphs.py fangraphs_2025.txt results   # optional: your own text copy of the FanGraphs page
 python src/charts.py results figures en
 python src/charts.py results figures/es es
 ```
@@ -90,6 +109,8 @@ python src/charts.py results figures/es es
 - Early stopping kept the models small (33–82 trees): at the pitch level the signal is weak.
 
 ## Corrections log
+
+- **v1.1:** added the benchmark against FanGraphs Stuff+ and Pitching+ on the same pitchers.
 
 - **v1.0, before publishing:** the first model was trained on each pitch's raw run value; it stopped after 9–71 trees on pure noise. Replaced with the denoised target above.
 - **v1.0, before publishing:** the known-answer check for "SSW with no signal" first used a 5% tolerance on a single seed and failed (a 7% difference came from seed-to-seed noise). It now averages three seeds with a 15% tolerance; the "real signal" check was tightened to require a 30% gain.
@@ -111,6 +132,10 @@ The EP DSL True Talent study found that a first DSL season's pitcher K% needs ab
 
 ![Predictores de 2026](figures/es/year_to_year_es.png)
 ![Muestras pequeñas](figures/es/small_samples_es.png)
+
+**Comparación con FanGraphs:** con los mismos 324 pitchers, los dos modelos coinciden bastante (correlación de 0.77). Para predecir el valor de carreras de 2026, el de FanGraphs (0.35) y el de EP (0.31; 0.34 con SSW) no se distinguen con esta muestra. Para el K-BB%, FanGraphs es claramente mejor (0.52 contra 0.43).
+
+![EP vs. FanGraphs](figures/es/fangraphs_benchmark_es.png)
 
 **Límites:** un solo año de entrenamiento y un solo par de prueba (2025 → 2026); el SSW es un promedio por temporada y tipo de pitcheo; Stuff+ no mide comando.
 

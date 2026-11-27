@@ -1,0 +1,144 @@
+{
+ "fangraphs_rows_parsed": 872,
+ "pitchers_matched": 324,
+ "pitchers_in_test": 324,
+ "corr_ep_vs_fg_stuff_2025": 0.772,
+ "year_to_year": [
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "EP Stuff+",
+   "r": 0.31,
+   "ci": [
+    0.194,
+    0.412
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "EP Stuff+ (with SSW)",
+   "r": 0.335,
+   "ci": [
+    0.227,
+    0.433
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "FanGraphs Stuff+",
+   "r": 0.354,
+   "ci": [
+    0.239,
+    0.467
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "FanGraphs Pitching+",
+   "r": 0.36,
+   "ci": [
+    0.254,
+    0.466
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "Run value 2025",
+   "r": 0.191,
+   "ci": [
+    0.072,
+    0.309
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "K-BB% 2025",
+   "r": 0.29,
+   "ci": [
+    0.183,
+    0.394
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "EP Stuff+",
+   "r": 0.431,
+   "ci": [
+    0.314,
+    0.538
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "EP Stuff+ (with SSW)",
+   "r": 0.425,
+   "ci": [
+    0.314,
+    0.529
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "FanGraphs Stuff+",
+   "r": 0.515,
+   "ci": [
+    0.406,
+    0.613
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "FanGraphs Pitching+",
+   "r": 0.501,
+   "ci": [
+    0.404,
+    0.589
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "Run value 2025",
+   "r": 0.278,
+   "ci": [
+    0.167,
+    0.389
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "K-BB% 2025",
+   "r": 0.534,
+   "ci": [
+    0.455,
+    0.608
+   ]
+  }
+ ],
+ "ep_minus_fg_rv100_next": {
+  "diff": -0.044,
+  "ci": [
+   -0.115,
+   0.026
+  ]
+ },
+ "ep_ssw_minus_fg_rv100_next": {
+  "diff": -0.019,
+  "ci": [
+   -0.093,
+   0.055
+  ]
+ },
+ "ep_minus_fg_k_bb_next": {
+  "diff": -0.085,
+  "ci": [
+   -0.149,
+   -0.018
+  ]
+ },
+ "ep_ssw_minus_fg_k_bb_next": {
+  "diff": -0.09,
+  "ci": [
+   -0.164,
+   -0.014
+  ]
+ }
+}

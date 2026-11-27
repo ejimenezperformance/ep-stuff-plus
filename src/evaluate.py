@@ -16,7 +16,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 MIN_P = 500
 
 
@@ -65,6 +64,7 @@ def label(d, lo):
 
 
 def main():
+    DATA, OUT = Path(sys.argv[1]), Path(sys.argv[2])
     df = pd.read_parquet(DATA / "scored.parquet")
     ps = pitcher_season(df)
     a = ps[(ps.game_year == 2025) & (ps.pitches >= MIN_P)]
