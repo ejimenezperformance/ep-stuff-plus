@@ -1,0 +1,199 @@
+{
+ "pitchers": 324,
+ "year_to_year": [
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "Stuff+ (base)",
+   "r": 0.31,
+   "ci": [
+    0.194,
+    0.412
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "Stuff+ (with SSW)",
+   "r": 0.335,
+   "ci": [
+    0.227,
+    0.433
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "Run value 2025",
+   "r": 0.191,
+   "ci": [
+    0.072,
+    0.309
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "K-BB% 2025",
+   "r": 0.29,
+   "ci": [
+    0.183,
+    0.395
+   ]
+  },
+  {
+   "target": "Run value per 100 pitches, 2026",
+   "predictor": "Expected run value 2025 (denoised)",
+   "r": 0.275,
+   "ci": [
+    0.164,
+    0.382
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "Stuff+ (base)",
+   "r": 0.431,
+   "ci": [
+    0.314,
+    0.538
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "Stuff+ (with SSW)",
+   "r": 0.425,
+   "ci": [
+    0.314,
+    0.529
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "Run value 2025",
+   "r": 0.278,
+   "ci": [
+    0.167,
+    0.389
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "K-BB% 2025",
+   "r": 0.534,
+   "ci": [
+    0.455,
+    0.608
+   ]
+  },
+  {
+   "target": "K-BB%, 2026",
+   "predictor": "Expected run value 2025 (denoised)",
+   "r": 0.378,
+   "ci": [
+    0.275,
+    0.474
+   ]
+  }
+ ],
+ "Q1_stuff_vs_results_rv": {
+  "diff": 0.119,
+  "ci": [
+   -0.008,
+   0.24
+  ],
+  "label": "NOT CONFIRMED"
+ },
+ "Q1_stuff_vs_kbb_kbb": {
+  "diff": -0.104,
+  "ci": [
+   -0.21,
+   -0.002
+  ],
+  "label": "NOT CONFIRMED"
+ },
+ "Q2_ssw_vs_base_rv": {
+  "diff": 0.025,
+  "ci": [
+   -0.007,
+   0.059
+  ],
+  "label": "NOT CONFIRMED"
+ },
+ "Q2_ssw_vs_base_kbb": {
+  "diff": -0.005,
+  "ci": [
+   -0.039,
+   0.029
+  ],
+  "label": "NOT CONFIRMED"
+ },
+ "small_samples_2026": [
+  {
+   "first_pitches": 50,
+   "pitchers": 156,
+   "r_stuff": 0.153,
+   "r_stuff_ci": [
+    -0.008,
+    0.303
+   ],
+   "r_results": 0.02,
+   "r_results_ci": [
+    -0.124,
+    0.164
+   ]
+  },
+  {
+   "first_pitches": 100,
+   "pitchers": 156,
+   "r_stuff": 0.155,
+   "r_stuff_ci": [
+    -0.014,
+    0.317
+   ],
+   "r_results": 0.045,
+   "r_results_ci": [
+    -0.102,
+    0.193
+   ]
+  },
+  {
+   "first_pitches": 200,
+   "pitchers": 156,
+   "r_stuff": 0.157,
+   "r_stuff_ci": [
+    -0.011,
+    0.311
+   ],
+   "r_results": 0.167,
+   "r_results_ci": [
+    0.009,
+    0.318
+   ]
+  },
+  {
+   "first_pitches": 400,
+   "pitchers": 156,
+   "r_stuff": 0.196,
+   "r_stuff_ci": [
+    0.03,
+    0.345
+   ],
+   "r_results": 0.114,
+   "r_results_ci": [
+    -0.05,
+    0.264
+   ]
+  },
+  {
+   "first_pitches": 800,
+   "pitchers": 156,
+   "r_stuff": 0.228,
+   "r_stuff_ci": [
+    0.054,
+    0.39
+   ],
+   "r_results": 0.155,
+   "r_results_ci": [
+    -0.007,
+    0.299
+   ]
+  }
+ ]
+}

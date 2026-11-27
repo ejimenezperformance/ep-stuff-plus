@@ -1,0 +1,124 @@
+{
+ "base_fastball": {
+  "trees": 63,
+  "importance": {
+   "velo": 0.0878,
+   "ext": 0.068,
+   "rel_x": 0.0705,
+   "rel_z": 0.0748,
+   "arm_angle": 0.0815,
+   "hb": 0.0873,
+   "ivb": 0.0926,
+   "spin": 0.0724,
+   "axis": 0.0698,
+   "d_velo": 0.0737,
+   "d_hb": 0.0745,
+   "d_ivb": 0.0798,
+   "d_axis": 0.0673
+  }
+ },
+ "base_breaking": {
+  "trees": 33,
+  "importance": {
+   "velo": 0.087,
+   "ext": 0.0682,
+   "rel_x": 0.0714,
+   "rel_z": 0.0779,
+   "arm_angle": 0.0797,
+   "hb": 0.0762,
+   "ivb": 0.0825,
+   "spin": 0.0768,
+   "axis": 0.0769,
+   "d_velo": 0.076,
+   "d_hb": 0.0746,
+   "d_ivb": 0.0761,
+   "d_axis": 0.0769
+  }
+ },
+ "base_offspeed": {
+  "trees": 46,
+  "importance": {
+   "velo": 0.0784,
+   "ext": 0.0721,
+   "rel_x": 0.0712,
+   "rel_z": 0.0751,
+   "arm_angle": 0.0838,
+   "hb": 0.0695,
+   "ivb": 0.0792,
+   "spin": 0.0764,
+   "axis": 0.0783,
+   "d_velo": 0.079,
+   "d_hb": 0.0762,
+   "d_ivb": 0.0851,
+   "d_axis": 0.0758
+  }
+ },
+ "base_scale": {
+  "mu": -0.000541812420813611,
+  "sigma": 0.0052425038478534376
+ },
+ "ssw_fastball": {
+  "trees": 82,
+  "importance": {
+   "velo": 0.0785,
+   "ext": 0.0597,
+   "rel_x": 0.064,
+   "rel_z": 0.064,
+   "arm_angle": 0.0661,
+   "hb": 0.0707,
+   "ivb": 0.0767,
+   "spin": 0.0636,
+   "axis": 0.0599,
+   "d_velo": 0.0628,
+   "d_hb": 0.0626,
+   "d_ivb": 0.0708,
+   "d_axis": 0.0586,
+   "ssw_dev": 0.0698,
+   "active_spin": 0.0721
+  }
+ },
+ "ssw_breaking": {
+  "trees": 61,
+  "importance": {
+   "velo": 0.0676,
+   "ext": 0.0619,
+   "rel_x": 0.0587,
+   "rel_z": 0.0646,
+   "arm_angle": 0.0703,
+   "hb": 0.0642,
+   "ivb": 0.0716,
+   "spin": 0.0665,
+   "axis": 0.066,
+   "d_velo": 0.0665,
+   "d_hb": 0.0684,
+   "d_ivb": 0.0676,
+   "d_axis": 0.0651,
+   "ssw_dev": 0.0698,
+   "active_spin": 0.0712
+  }
+ },
+ "ssw_offspeed": {
+  "trees": 58,
+  "importance": {
+   "velo": 0.0706,
+   "ext": 0.0604,
+   "rel_x": 0.0627,
+   "rel_z": 0.0647,
+   "arm_angle": 0.0717,
+   "hb": 0.0622,
+   "ivb": 0.0673,
+   "spin": 0.0663,
+   "axis": 0.065,
+   "d_velo": 0.072,
+   "d_hb": 0.0617,
+   "d_ivb": 0.0707,
+   "d_axis": 0.0617,
+   "ssw_dev": 0.0697,
+   "active_spin": 0.0732
+  }
+ },
+ "ssw_scale": {
+  "mu": -0.0005548384933169309,
+  "sigma": 0.006077637142789385
+ }
+}
